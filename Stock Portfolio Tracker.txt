@@ -1,0 +1,50 @@
+Stock_Prices = {
+    "AAPL": 180,
+    "TSLA": 250,
+    "GOOGL": 140,
+    "AMZN": 170,
+    "MSFT": 420
+}
+print(Stock_Prices)
+print("Welcome to Stock Portfolio Tracker!")
+
+total_investment = 0
+portfolio = {}
+
+while True:
+    Choice = input("Do you want to add a stock?").lower()
+
+    if Choice == "no":
+        break
+    elif Choice == "yes":
+        print("Lets add a stock!")
+        
+        stock_name = input("Enter stock name: ").upper()
+        
+        if stock_name in Stock_Prices:
+            print("Stock_Price:",Stock_Prices[stock_name])
+
+
+            quantity = int(input("Enter quantity: "))
+
+
+            portfolio[stock_name] = quantity
+
+            investment = Stock_Prices[stock_name] * quantity
+            total_investment += investment
+
+            print("Investment:", investment)
+                           
+        else:
+            print("Stock not found")
+        
+    else:
+        print("Please enter yes or no")
+
+    
+
+print("Total Investment:", total_investment)
+print("Portfolio:", portfolio)
+
+file = open("portfolio.txt", "w")
+file.write("STOCK PORTFOLIO")
